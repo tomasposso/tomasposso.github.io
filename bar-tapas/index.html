@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casa Merche · Bar en la plaza de los Tilos</title>
+  <meta name="description" content="Bar de la plaza de los Tilos desde 1998. Tortilla poco cuajada, menú del día y paella los jueves. Encarga tu tortilla por WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Kalam:wght@400;700&family=Courier+Prime:wght@400;700&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cal: #f4f0e6;
+      --ticket: #fbfaf5;
+      --azul: #24508a;
+      --azul-osc: #183a66;
+      --pizarra: #1f2522;
+      --tiza: #ecebe4;
+      --tiza-amarilla: #f2d675;
+      --tinta: #1c1b19;
+      --gris: #5d5a53;
+      --linea: #d8d1c2;
+      --rojo: #b23a2a;
+      --tiza-f: "Kalam", "Segoe Print", cursive;
+      --rotulo: "Alfa Slab One", Rockwell, serif;
+      --maquina: "Courier Prime", "Courier New", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Libre Franklin", system-ui, sans-serif;
+      background: var(--cal); color: var(--tinta);
+      line-height: 1.6; font-size: 17px;
+    }
+    a { color: inherit; }
+    .ancho { width: min(1140px, 100% - 32px); margin-inline: auto; }
+    .ancho > * { min-width: 0; }
+
+    /* Franja de azulejo de la fachada */
+    .azulejo {
+      height: 26px;
+      background:
+        radial-gradient(circle, var(--cal) 0 3px, transparent 3.5px) 13px 13px / 26px 26px,
+        radial-gradient(circle, transparent 0 7px, var(--azul) 7.5px 8.5px, transparent 9px) 0 0 / 26px 26px,
+        conic-gradient(from 45deg, var(--azul) 25%, var(--cal) 0 50%, var(--azul) 0 75%, var(--cal) 0) 0 0 / 26px 26px;
+      border-block: 2px solid var(--azul-osc);
+    }
+
+    /* Rótulo */
+    .rotulo { background: var(--azul); color: var(--cal); }
+    .rotulo .ancho { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0 16px; }
+    .rotulo h1 { font-family: var(--rotulo); font-weight: 400; font-size: clamp(1.8rem, 4.5vw, 2.8rem); letter-spacing: .04em; line-height: 1; }
+    .rotulo h1 small { display: block; font-family: "Libre Franklin", sans-serif; font-size: .74rem; letter-spacing: .3em; font-weight: 500; margin-top: 8px; opacity: .85; }
+    .rotulo nav { display: flex; gap: 22px; font-size: .95rem; }
+    .rotulo nav a { text-decoration: none; opacity: .9; }
+    .rotulo nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Portada: la pizarra */
+    .portada { padding: 56px 0 72px; }
+    .portada .ancho { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+    .pizarra {
+      background:
+        radial-gradient(ellipse at 30% 20%, #ffffff0d, transparent 60%),
+        radial-gradient(ellipse at 80% 90%, #ffffff0a, transparent 50%),
+        var(--pizarra);
+      color: var(--tiza);
+      font-family: var(--tiza-f);
+      border: 14px solid #7a5434;
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 2px #00000066, 0 24px 40px -22px #000c;
+      padding: 30px 34px 34px;
+      position: relative;
+    }
+    .pizarra::after { /* repisa de la tiza */
+      content: ""; position: absolute; left: 12%; bottom: -26px; width: 22%; height: 8px;
+      background: var(--tiza); border-radius: 3px; transform: rotate(-2deg); opacity: .9;
+    }
+    .pizarra .dia { font-size: 1.15rem; opacity: .75; }
+    .pizarra h2 { font-family: var(--tiza-f); font-weight: 700; font-size: clamp(2rem, 4.4vw, 2.9rem); line-height: 1.1; color: var(--tiza-amarilla); margin: 4px 0 18px; }
+    .pizarra .platos { list-style: none; font-size: 1.35rem; line-height: 1.4; }
+    .pizarra .platos li { padding: 5px 0; }
+    .pizarra .platos li span { opacity: .6; font-size: 1rem; margin-right: 8px; }
+    .pizarra .precio-menu { margin-top: 18px; font-size: 1.6rem; transform: rotate(-3deg); display: inline-block; border: 2px solid var(--tiza); border-radius: 50% 45% 55% 48%; padding: 4px 18px; }
+    .pizarra .firma { position: absolute; right: 28px; bottom: 18px; font-size: 1.05rem; opacity: .6; }
+
+    .intro h2 { font-family: var(--rotulo); font-weight: 400; font-size: clamp(1.7rem, 3.3vw, 2.4rem); line-height: 1.12; color: var(--azul-osc); }
+    .intro p { margin: 18px 0 26px; color: var(--gris); font-size: 1.08rem; }
+    .boton {
+      display: inline-block; text-decoration: none; font-weight: 600;
+      background: var(--rojo); color: #fff; padding: 14px 22px; border-radius: 3px;
+      border-bottom: 4px solid #7e2418;
+    }
+    .boton:hover { background: #9c3122; }
+    .intro .otra { display: block; margin-top: 14px; font-size: .95rem; color: var(--gris); }
+
+    /* La carta como comanda */
+    .barra { padding: 80px 0 90px; background: #e9e2d2; }
+    .barra .ancho { display: grid; grid-template-columns: .95fr 1.05fr; gap: 64px; align-items: start; }
+    .comanda {
+      background: var(--ticket); font-family: var(--maquina); font-size: 1rem;
+      padding: 30px 30px 36px; position: relative; transform: rotate(1.2deg);
+      box-shadow: 0 16px 30px -20px #0008;
+      width: 100%; max-width: 470px;
+    }
+    .comanda::before, .comanda::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; }
+    .comanda::before { top: -10px; background: linear-gradient(45deg, transparent 50%, var(--ticket) 50%) 0 0 / 14px 10px, linear-gradient(-45deg, transparent 50%, var(--ticket) 50%) 0 0 / 14px 10px; }
+    .comanda::after { bottom: -10px; background: linear-gradient(135deg, var(--ticket) 50%, transparent 50%) 0 0 / 14px 10px, linear-gradient(-135deg, var(--ticket) 50%, transparent 50%) 0 0 / 14px 10px; }
+    .comanda .agujero { position: absolute; top: 14px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #e9e2d2; box-shadow: inset 0 1px 2px #0005; }
+    .comanda header { text-align: center; border-bottom: 1px dashed #999; padding: 14px 0 12px; margin-bottom: 14px; }
+    .comanda header b { font-size: 1.15rem; letter-spacing: .12em; }
+    .comanda header div { font-size: .85rem; color: var(--gris); }
+    .comanda h3 { font-size: .95rem; letter-spacing: .14em; margin: 18px 0 6px; }
+    .comanda .l { display: flex; gap: 8px; }
+    .comanda .l .n { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; }
+    .comanda .l > span:last-child { white-space: nowrap; }
+    .comanda .l .n::after { content: " ........................................................"; color: #aaa; }
+    .comanda .anot { font-family: var(--tiza-f); color: var(--azul); font-size: 1.15rem; line-height: 1.2; margin: 2px 0 6px 16px; transform: rotate(-1.5deg); }
+    .comanda .total { border-top: 1px dashed #999; margin-top: 18px; padding-top: 10px; text-align: center; font-size: .85rem; color: var(--gris); }
+
+    .barra .texto h2 { font-family: var(--rotulo); font-weight: 400; font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.1; color: var(--azul-osc); margin-bottom: 20px; }
+    .barra .texto p { margin-bottom: 14px; max-width: 32em; }
+    .encargo {
+      margin-top: 30px; border: 2px solid var(--tinta); padding: 22px 24px; background: var(--cal);
+      display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center;
+    }
+    .encargo .grande { font-family: var(--rotulo); font-size: 2.4rem; line-height: 1; color: var(--rojo); grid-row: span 2; }
+    .encargo strong { font-size: 1.1rem; }
+    .encargo a { font-weight: 600; }
+
+    /* Historia */
+    .historia { padding: 90px 0; }
+    .historia .ancho { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; align-items: start; }
+    .anio { font-family: var(--rotulo); font-size: clamp(5rem, 14vw, 10rem); line-height: .85; color: var(--azul); }
+    .anio + p { font-family: var(--tiza-f); font-size: 1.35rem; color: var(--gris); margin-top: 10px; transform: rotate(-2deg); }
+    .historia .texto p { font-size: 1.12rem; max-width: 36em; }
+    .historia .texto p + p { margin-top: 14px; }
+    .historia .texto > p:first-child::first-letter { font-family: var(--rotulo); float: left; font-size: 3.6rem; line-height: .85; padding: 6px 10px 0 0; color: var(--rojo); }
+    .dicen { margin-top: 36px; padding-top: 26px; border-top: 1px solid var(--linea); display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .dicen blockquote p { font-style: italic; }
+    .dicen blockquote footer { margin-top: 6px; font-size: .88rem; color: var(--gris); }
+
+    /* Visita: hoja pegada en la puerta */
+    .visita { background: var(--azul); padding: 90px 0; }
+    .visita .ancho { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; }
+    .hoja {
+      background: #fffdf7; padding: 34px 32px 30px; position: relative; transform: rotate(-1.5deg);
+      box-shadow: 0 18px 30px -18px #000a; max-width: 460px;
+    }
+    .hoja::before, .hoja::after {
+      content: ""; position: absolute; top: -12px; width: 90px; height: 26px;
+      background: #f3e7b8cc; box-shadow: 0 1px 2px #0002;
+    }
+    .hoja::before { left: 18px; transform: rotate(-8deg); }
+    .hoja::after { right: 18px; transform: rotate(6deg); }
+    .hoja h2 { font-family: var(--rotulo); font-weight: 400; font-size: 1.7rem; color: var(--azul-osc); margin-bottom: 14px; }
+    .hoja table { width: 100%; border-collapse: collapse; font-family: var(--maquina); font-size: .98rem; }
+    .hoja td { padding: 7px 0; border-bottom: 1px dotted #bbb; vertical-align: top; }
+    .hoja td:last-child { text-align: right; }
+    .hoja tr.hoy td { font-weight: 700; }
+    .hoja tr.hoy td:first-child::before { content: "→ "; color: var(--rojo); }
+    .hoja .cerrado { color: var(--rojo); }
+    .hoja .post { font-family: var(--tiza-f); color: var(--azul); font-size: 1.2rem; margin-top: 16px; line-height: 1.25; }
+    .visita .donde { color: var(--cal); }
+    .visita .donde p { margin-bottom: 14px; }
+    .visita .donde strong { font-family: var(--rotulo); font-weight: 400; font-size: 1.6rem; display: block; line-height: 1.15; }
+    .mapa { border: 6px solid var(--cal); min-height: 300px; background: #dfe6ee; margin-top: 8px; }
+    .mapa iframe { width: 100%; height: 300px; border: 0; display: block; }
+
+    footer.pie { padding: 28px 0 90px; font-size: .88rem; color: var(--gris); }
+    footer.pie .ancho { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    .wa {
+      position: fixed; right: 16px; bottom: 16px; z-index: 5;
+      display: flex; align-items: center; gap: 8px; text-decoration: none;
+      background: #1f7a4d; color: #fff; padding: 12px 16px; border-radius: 999px;
+      font-weight: 600; font-size: .92rem; box-shadow: 0 8px 22px -8px #0009;
+    }
+    .wa svg { width: 20px; height: 20px; }
+
+    @media (max-width: 860px) {
+      .rotulo nav { display: none; }
+      .portada { padding: 32px 0 64px; }
+      .portada .ancho, .barra .ancho, .historia .ancho, .visita .ancho, .dicen { grid-template-columns: 1fr; gap: 36px; }
+      .pizarra { padding: 24px 22px 40px; border-width: 10px; }
+      .intro { order: -1; }
+      .comanda { margin: 0 auto; transform: rotate(.6deg); font-size: .86rem; padding: 26px 18px 32px; }
+      .hoja { margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="rotulo">
+    <div class="ancho">
+      <h1>CASA MERCHE<small>BAR · PLAZA DE LOS TILOS, 4 · DESDE 1998</small></h1>
+      <nav aria-label="Secciones">
+        <a href="#carta">La carta</a>
+        <a href="#historia">Merche y Paco</a>
+        <a href="#visita">Horario</a>
+      </nav>
+    </div>
+  </header>
+  <div class="azulejo" aria-hidden="true"></div>
+
+  <main>
+    <section class="portada">
+      <div class="ancho">
+        <div class="pizarra" id="pizarra" aria-live="polite">
+          <div class="dia" id="pz-dia">Menú del día</div>
+          <h2 id="pz-titulo">Lo que ha hecho Paco hoy</h2>
+          <ul class="platos" id="pz-platos">
+            <li><span>1º</span>Lentejas con chorizo</li>
+            <li><span>2º</span>Merluza a la romana</li>
+            <li><span>y</span>flan de huevo o fruta</li>
+          </ul>
+          <div class="precio-menu" id="pz-precio">13,50&nbsp;€ con pan y bebida</div>
+          <div class="firma">— Paco</div>
+        </div>
+
+        <div class="intro">
+          <h2>La tortilla sale poco cuajada. Si la quieres hecha, dilo.</h2>
+          <p>Merche en la barra, Paco en la cocina y la misma esquina de la plaza desde hace más de veinticinco años. Cañas con tapa, menú del día de lunes a viernes y paella todos los jueves.</p>
+          <a class="boton" href="https://wa.me/34600000000?text=Hola%20Merche%2C%20quer%C3%ADa%20reservar%20mesa">Reservar mesa por WhatsApp</a>
+          <a class="otra" href="tel:+34600000000">o llamar a la barra: 600&nbsp;000&nbsp;000</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="barra" id="carta" aria-labelledby="t-carta">
+      <div class="ancho">
+        <article class="comanda" aria-label="Carta">
+          <span class="agujero" aria-hidden="true"></span>
+          <header>
+            <b>CASA MERCHE</b>
+            <div>Mesa: la que esté libre · Camarero: Merche</div>
+          </header>
+
+          <h3>TAPAS</h3>
+          <div class="l"><span class="n">Pincho de tortilla</span><span>3,50&nbsp;€</span></div>
+          <div class="anot">poco hecha, salvo que digas</div>
+          <div class="l"><span class="n">Croquetas de jamón (6)</span><span>7,00&nbsp;€</span></div>
+          <div class="l"><span class="n">Bravas con alioli</span><span>5,50&nbsp;€</span></div>
+          <div class="l"><span class="n">Boquerones en vinagre</span><span>6,00&nbsp;€</span></div>
+
+          <h3>RACIONES</h3>
+          <div class="l"><span class="n">Calamares a la andaluza</span><span>11,00&nbsp;€</span></div>
+          <div class="l"><span class="n">Oreja a la plancha</span><span>8,50&nbsp;€</span></div>
+          <div class="anot">la favorita de los del mercado</div>
+          <div class="l"><span class="n">Pulpo a la gallega</span><span>15,50&nbsp;€</span></div>
+          <div class="l"><span class="n">Tabla de ibéricos</span><span>14,00&nbsp;€</span></div>
+
+          <h3>BEBER</h3>
+          <div class="l"><span class="n">Caña con tapa</span><span>2,20&nbsp;€</span></div>
+          <div class="l"><span class="n">Vermú de grifo</span><span>3,00&nbsp;€</span></div>
+          <div class="l"><span class="n">Vino de la casa</span><span>2,80&nbsp;€</span></div>
+
+          <div class="total">IVA incluido · Gracias y hasta mañana</div>
+        </article>
+
+        <div class="texto">
+          <h2 id="t-carta">Catorce tortillas al día. Cuando se acaban, se acaban.</h2>
+          <p>Paco empieza a pelar patatas a las siete. Sobre la una y media suele quedar la última, así que si vienes tarde, pregunta antes de pedir.</p>
+          <p>Las croquetas son de las que se hacen con la bechamel de la víspera, y el vermú lo traen de una bodega de Reus que conocimos de vacaciones en 2004.</p>
+          <div class="encargo">
+            <span class="grande">12&nbsp;€</span>
+            <strong>Tortilla entera para llevar</strong>
+            <span>Encárgala antes de las 12:00 y pásate a por ella. <a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20encargar%20una%20tortilla%20entera">Encargar por WhatsApp</a></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="historia" id="historia" aria-labelledby="t-historia">
+      <div class="ancho">
+        <div>
+          <div class="anio" id="t-historia">1998</div>
+          <p>el año que levantamos la persiana</p>
+        </div>
+        <div class="texto">
+          <p>Merche venía de servir cafés en la estación y Paco de cocinar en un comedor de empresa. Con lo que tenían ahorrado alquilaron el bar de la esquina, que llevaba dos años cerrado, y lo pintaron ellos mismos un fin de semana de agosto.</p>
+          <p>Los azulejos de la fachada ya estaban. Son lo único que no han cambiado, junto con la paella de los jueves, que no ha faltado ni un solo jueves abierto desde entonces.</p>
+          <div class="dicen">
+            <blockquote>
+              <p>«Vengo desde que estudiaba en el instituto de enfrente. Ahora traigo a mis hijos y Merche les sigue poniendo la tapa a ellos también.»</p>
+              <footer>Sergio, en Google</footer>
+            </blockquote>
+            <blockquote>
+              <p>«Pedí la tortilla hecha y me miraron raro, pero me la hicieron. Al día siguiente la pedí como viene. Tenían razón.»</p>
+              <footer>Elena, en Google</footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="azulejo" aria-hidden="true"></div>
+    <section class="visita" id="visita" aria-labelledby="t-horario">
+      <div class="ancho">
+        <div class="hoja">
+          <h2 id="t-horario">Horario</h2>
+          <table>
+            <tr data-dia="1"><td>Lunes</td><td>8:00–23:00</td></tr>
+            <tr data-dia="2"><td>Martes</td><td class="cerrado">cerrado</td></tr>
+            <tr data-dia="3"><td>Miércoles</td><td>8:00–23:00</td></tr>
+            <tr data-dia="4"><td>Jueves</td><td>8:00–23:00</td></tr>
+            <tr data-dia="5"><td>Viernes</td><td>8:00–1:00</td></tr>
+            <tr data-dia="6"><td>Sábado</td><td>8:00–1:00</td></tr>
+            <tr data-dia="0"><td>Domingo</td><td>10:00–17:00</td></tr>
+          </table>
+          <p class="post">En agosto cerramos la segunda quincena. ¡Hasta septiembre!</p>
+        </div>
+        <div class="donde">
+          <p><strong>Plaza de los Tilos, 4</strong></p>
+          <p>La terraza tiene doce mesas bajo los árboles. Los viernes por la noche, mejor reservar; el resto de días suele haber sitio.</p>
+          <div class="mapa">
+            <iframe src="https://www.google.com/maps?q=Plaza+Mayor+Madrid&output=embed" loading="lazy" title="Mapa de la ubicación del bar"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="ancho">
+      <span>Casa Merche · 600&nbsp;000&nbsp;000</span>
+      <span>Web de demostración (negocio ficticio)</span>
+    </div>
+  </footer>
+
+  <a class="wa" href="https://wa.me/34600000000?text=Hola%20Merche%2C%20quer%C3%ADa%20reservar%20mesa" aria-label="Reservar por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+    Reservar
+  </a>
+
+  <script>
+    // La pizarra de Paco: cambia sola según el día de la semana (0 = domingo)
+    const PIZARRA = {
+      1: { titulo: "Lunes de cuchara", platos: ["Lentejas con chorizo", "Merluza a la romana", "flan de huevo o fruta"] },
+      2: { cerrado: true, titulo: "Hoy descansamos", texto: "Los martes Merche y Paco libran. Mañana, cocido completo." },
+      3: { titulo: "Miércoles de cocido", platos: ["Sopa de cocido", "Garbanzos, carne y verdura", "arroz con leche"] },
+      4: { titulo: "Jueves, paella", platos: ["Ensalada de la casa", "Paella mixta (la de siempre)", "natillas o fruta"] },
+      5: { titulo: "Viernes", platos: ["Fabada asturiana", "Bacalao con tomate", "tarta de queso de Merche"] },
+      6: { finde: true, titulo: "Sábado de vermú", texto: "Sin menú: raciones, vermú de grifo y la tortilla hasta que se acabe." },
+      0: { finde: true, titulo: "Domingo de vermú", texto: "Abrimos de 10:00 a 17:00. Raciones y vermú hasta la hora de comer." }
+    };
+    const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+    const hoy = new Date().getDay();
+    const p = PIZARRA[hoy];
+
+    document.getElementById("pz-dia").textContent = "Hoy, " + DIAS[hoy];
+    document.getElementById("pz-titulo").textContent = p.titulo;
+    const lista = document.getElementById("pz-platos");
+    if (p.platos) {
+      const marcas = ["1º", "2º", "y"];
+      lista.innerHTML = p.platos.map((t, i) => `<li><span>${marcas[i]}</span>${t}</li>`).join("");
+    } else {
+      lista.innerHTML = `<li>${p.texto}</li>`;
+      document.getElementById("pz-precio").textContent = p.cerrado ? "¡Hasta mañana!" : "Caña con tapa 2,20 €";
+    }
+
+    document.querySelector(`.hoja tr[data-dia="${hoy}"]`)?.classList.add("hoy");
+  </script>
+</body>
+</html>

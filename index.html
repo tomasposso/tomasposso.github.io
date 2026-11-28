@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tomás Posso · Webs para negocios de barrio</title>
+  <meta name="description" content="Webs de una página para bares, peluquerías, consultas y tiendas de barrio. En una semana, con precio cerrado y pensadas para que te escriban por WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fondo: #f6f4ef;
+      --tinta: #151515;
+      --gris: #5f5c56;
+      --linea: #d9d5cc;
+      --acento: #d4492a;
+      --mano: "Reenie Beanie", "Segoe Print", cursive;
+      --serif: "Instrument Serif", Georgia, serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Geist", system-ui, sans-serif; background: var(--fondo); color: var(--tinta); line-height: 1.6; font-size: 17px; }
+    a { color: inherit; }
+    .ancho { width: min(1120px, 100% - 32px); margin-inline: auto; }
+    .ancho > * { min-width: 0; }
+    .mano { font-family: var(--mano); color: var(--acento); font-size: 1.6rem; line-height: 1.05; }
+
+    header .ancho { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 24px 0; }
+    header b { font-weight: 600; }
+    header span { color: var(--gris); font-size: .92rem; }
+
+    .portada { padding: 56px 0 72px; border-bottom: 1px solid var(--linea); }
+    .portada h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 7vw, 5.6rem); line-height: 1; letter-spacing: -.015em; max-width: 13em; }
+    .portada h1 em { color: var(--acento); }
+    .portada .bajo { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; margin-top: 36px; }
+    .portada p { max-width: 34em; color: var(--gris); font-size: 1.1rem; }
+    .boton { display: inline-block; background: var(--tinta); color: var(--fondo); text-decoration: none; font-weight: 600; padding: 14px 22px; border-radius: 999px; white-space: nowrap; }
+    .boton:hover { background: var(--acento); }
+
+    /* Trabajos */
+    .trabajos { padding: 72px 0 40px; }
+    .rotulo { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gris); margin-bottom: 36px; }
+    .trabajo { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center; padding: 40px 0; border-top: 1px solid var(--linea); }
+    .trabajo:nth-of-type(even) { grid-template-columns: 1fr 1.35fr; }
+    .trabajo:nth-of-type(even) .pantalla { order: 2; }
+    .pantalla { position: relative; display: block; border: 1px solid var(--tinta); border-radius: 10px; overflow: hidden; background: #fff; aspect-ratio: 16 / 10; text-decoration: none; }
+    .pantalla .barra-nav { height: 26px; border-bottom: 1px solid var(--linea); display: flex; align-items: center; gap: 6px; padding: 0 10px; background: #fbfaf7; }
+    .pantalla .barra-nav i { width: 8px; height: 8px; border-radius: 50%; background: var(--linea); }
+    .pantalla .barra-nav small { margin-left: 10px; font-size: .72rem; color: var(--gris); }
+    .pantalla .marco { position: absolute; inset: 26px 0 0 0; overflow: hidden; }
+    .pantalla iframe { width: 1280px; height: 800px; border: 0; transform-origin: 0 0; pointer-events: none; }
+    .pantalla:hover { border-color: var(--acento); }
+    .trabajo h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.05; }
+    .trabajo .tipo { font-size: .88rem; color: var(--gris); margin-bottom: 8px; }
+    .trabajo p { margin-top: 14px; max-width: 30em; }
+    .trabajo .detalle { margin-top: 16px; padding-left: 14px; border-left: 3px solid var(--acento); font-size: .95rem; color: var(--gris); }
+    .trabajo .ver { display: inline-block; margin-top: 18px; font-weight: 600; }
+    .trabajo .mano { margin-top: 10px; transform: rotate(-2deg); display: inline-block; }
+
+    /* Cómo trabajo */
+    .proceso { padding: 72px 0; background: var(--tinta); color: var(--fondo); }
+    .proceso .ancho { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; }
+    .proceso h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.02; }
+    .proceso h2 + p { margin-top: 16px; color: #bdb9b0; }
+    .dias { list-style: none; }
+    .dias li { display: grid; grid-template-columns: 90px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid #ffffff22; }
+    .dias li:first-child { border-top: 1px solid #ffffff22; }
+    .dias b { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; color: #f2a78f; line-height: 1.2; }
+
+    /* Precios */
+    .precios { padding: 72px 0; }
+    .precios .ancho { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; }
+    .precios h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.02; }
+    .precios h2 + p { margin-top: 16px; color: var(--gris); }
+    .tabla { border-top: 1px solid var(--tinta); }
+    .fila { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 18px 0; border-bottom: 1px solid var(--linea); }
+    .fila b { font-size: 1.08rem; }
+    .fila .eur { font-family: var(--serif); font-size: 1.7rem; line-height: 1; grid-row: 1 / span 2; grid-column: 2; align-self: center; white-space: nowrap; }
+    .fila small { color: var(--gris); font-size: .92rem; }
+    .letra { margin-top: 18px; font-size: .92rem; color: var(--gris); }
+
+    /* Contacto */
+    .contacto { padding: 80px 0 110px; border-top: 1px solid var(--linea); }
+    .contacto h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.3rem, 5.5vw, 4.4rem); line-height: 1; max-width: 14em; }
+    .contacto p { margin: 20px 0 28px; color: var(--gris); max-width: 34em; }
+    footer { padding: 24px 0 40px; font-size: .85rem; color: var(--gris); border-top: 1px solid var(--linea); }
+
+    @media (max-width: 860px) {
+      .portada .bajo, .trabajo, .trabajo:nth-of-type(even), .proceso .ancho, .precios .ancho { grid-template-columns: 1fr; gap: 28px; }
+      .trabajo:nth-of-type(even) .pantalla { order: 0; }
+      .dias li { grid-template-columns: 72px 1fr; }
+      header span { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="ancho">
+      <b>Tomás Posso</b>
+      <span>Webs para negocios de Ciudad Lineal y alrededores</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="portada">
+      <div class="ancho">
+        <h1>Webs para el bar, la peluquería o la consulta <em>de tu calle</em>.</h1>
+        <div class="bajo">
+          <p>Soy Tomás, de Ciudad Lineal. Hago páginas de una sola pantalla que cuentan lo que tiene tu negocio y nadie más tiene, y que sirven para una cosa: que la gente te escriba por WhatsApp o te llame.</p>
+          <a class="boton" href="mailto:tomaaposso@gmail.com?subject=Quiero%20una%20web%20para%20mi%20negocio">Escríbeme un correo</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="trabajos" aria-labelledby="t-trabajos">
+      <div class="ancho">
+        <p class="rotulo" id="t-trabajos">Tres ejemplos · negocios inventados, webs de verdad</p>
+
+        <article class="trabajo">
+          <a class="pantalla" href="bar-tapas/" aria-label="Abrir la web de ejemplo del bar">
+            <div class="barra-nav"><i></i><i></i><i></i><small>casa-merche</small></div>
+            <div class="marco"><iframe src="bar-tapas/" title="Vista previa: bar Casa Merche" loading="lazy" tabindex="-1"></iframe></div>
+          </a>
+          <div>
+            <div class="tipo">Bar de tapas</div>
+            <h2>Casa Merche</h2>
+            <p>La portada es la pizarra del menú, y cambia sola cada día: los jueves pone paella y los martes avisa de que descansan. La carta es la comanda en la que apunta Merche.</p>
+            <p class="detalle">Lo que trae clientes: un botón para encargar la tortilla entera por WhatsApp antes de las doce.</p>
+            <a class="ver" href="bar-tapas/">Ver la web →</a>
+          </div>
+        </article>
+
+        <article class="trabajo">
+          <a class="pantalla" href="peluqueria/" aria-label="Abrir la web de ejemplo de la peluquería">
+            <div class="barra-nav"><i></i><i></i><i></i><small>rocio-salas</small></div>
+            <div class="marco"><iframe src="peluqueria/" title="Vista previa: peluquería Rocío Salas" loading="lazy" tabindex="-1"></iframe></div>
+          </a>
+          <div>
+            <div class="tipo">Peluquería</div>
+            <h2>Rocío Salas</h2>
+            <p>Sale de la tarjeta de cartón donde Rocío apunta a mano la próxima cita. Precios con lo que dura cada servicio, y la historia del secador de casco de 1974 que heredó de su tía.</p>
+            <p class="detalle">Lo que trae clientes: arriba del todo dice si está abierta ahora mismo y hasta qué hora.</p>
+            <a class="ver" href="peluqueria/">Ver la web →</a>
+          </div>
+        </article>
+
+        <article class="trabajo">
+          <a class="pantalla" href="fisio/" aria-label="Abrir la web de ejemplo de la consulta de fisioterapia">
+            <div class="barra-nav"><i></i><i></i><i></i><small>nerea-gil-fisio</small></div>
+            <div class="marco"><iframe src="fisio/" title="Vista previa: fisioterapia Nerea Gil" loading="lazy" tabindex="-1"></iframe></div>
+          </a>
+          <div>
+            <div class="tipo">Consulta de fisioterapia</div>
+            <h2>Nerea Gil</h2>
+            <p>Papel cuadriculado y anotaciones a boli, como la hoja de valoración. La primera sesión se explica minuto a minuto para quien nunca ha ido al fisio.</p>
+            <p class="detalle">Lo que trae clientes: tocas dónde te duele en un dibujo del cuerpo y te sale el WhatsApp ya escrito.</p>
+            <a class="ver" href="fisio/">Ver la web →</a>
+            <br><span class="mano">← pruébalo, es mi favorita</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="proceso" aria-labelledby="t-proceso">
+      <div class="ancho">
+        <div>
+          <h2 id="t-proceso">De la primera charla a la web publicada: una semana.</h2>
+          <p>Tú solo tienes que contarme cómo es tu negocio y mandarme unas fotos. El resto lo hago yo.</p>
+        </div>
+        <ol class="dias">
+          <li><b>Día 1</b><span>Te mando por correo cinco preguntas sobre tu negocio y me respondes con unas fotos. Sin reuniones.</span></li>
+          <li><b>Días 2–5</b><span>Hago la web. A mitad de semana te mando un enlace para que veas cómo va.</span></li>
+          <li><b>Día 6</b><span>La revisas con calma. Cambio lo que haga falta.</span></li>
+          <li><b>Día 7</b><span>Publicada, con su enlace para Google, Instagram y la puerta del local.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="precios" aria-labelledby="t-precios">
+      <div class="ancho">
+        <div>
+          <h2 id="t-precios">Precio cerrado, sin cuotas obligatorias.</h2>
+          <p>La web es tuya. Si un día no quieres seguir conmigo, te la llevas.</p>
+        </div>
+        <div>
+          <div class="tabla">
+            <div class="fila"><b>Web básica</b><span class="eur">150&nbsp;€</span><small>Una página completa, adaptada al móvil, alojamiento gratuito.</small></div>
+            <div class="fila"><b>Web completa</b><span class="eur">250–300&nbsp;€</span><small>Con dominio propio (tunegocio.es) y tu ficha de Google revisada.</small></div>
+            <div class="fila"><b>Mantenimiento</b><span class="eur">15–25&nbsp;€/mes</span><small>Opcional. Cambio horarios, precios, fotos y ofertas cuando me lo pidas.</small></div>
+          </div>
+          <p class="letra">Pagas la mitad al empezar y la otra mitad cuando la web esté publicada y te guste. El dominio, si lo quieres, va a tu nombre.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacto" aria-labelledby="t-contacto">
+      <div class="ancho">
+        <h2 id="t-contacto">¿Tu negocio no tiene web, o tiene una que te da vergüenza enseñar?</h2>
+        <p>Escríbeme a <a href="mailto:tomaaposso@gmail.com?subject=Quiero%20una%20web%20para%20mi%20negocio">tomaaposso@gmail.com</a> con el nombre de tu negocio y te contesto con lo que haría con tu web. Sin compromiso y sin rodeos.</p>
+        <a class="boton" href="mailto:tomaaposso@gmail.com?subject=Quiero%20una%20web%20para%20mi%20negocio">Escríbeme un correo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="ancho">Tomás Posso · Los tres ejemplos son negocios inventados para enseñar mi trabajo.</div>
+  </footer>
+
+  <script>
+    // Escala las vistas previas para que cada iframe de 1280 px quepa en su marco
+    function escalar() {
+      document.querySelectorAll(".pantalla .marco").forEach(m => {
+        const f = m.querySelector("iframe");
+        f.style.transform = `scale(${m.clientWidth / 1280})`;
+      });
+    }
+    escalar();
+    addEventListener("resize", escalar);
+  </script>
+</body>
+</html>

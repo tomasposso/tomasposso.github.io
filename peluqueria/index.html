@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rocío Salas · Peluquería en la calle del Olmo</title>
+  <meta name="description" content="Peluquería de barrio en la calle del Olmo desde 2011. Corte, color y peinados. Pide cita por WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;500;600&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --papel: #f3ede2;
+      --carton: #e8dcc8;
+      --verde: #1f3d2b;
+      --verde-claro: #2f5a40;
+      --rosa: #e6c3b6;
+      --rosa-fuerte: #c9806b;
+      --tinta: #1d1a16;
+      --gris: #5e574d;
+      --linea: #cdbfa8;
+      --mano: "Nanum Pen Script", "Segoe Print", cursive;
+      --serif: "Young Serif", Georgia, serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Work Sans", system-ui, sans-serif;
+      color: var(--tinta);
+      background-color: var(--papel);
+      /* grano de papel */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      line-height: 1.6;
+      font-size: 17px;
+    }
+    a { color: inherit; }
+    .ancho { width: min(1120px, 100% - 32px); margin-inline: auto; }
+    .mano { font-family: var(--mano); font-size: 1.6em; line-height: 1.1; color: var(--verde-claro); }
+
+    /* Franja de estado */
+    .estado {
+      background: var(--verde); color: var(--papel);
+      font-size: .85rem; letter-spacing: .02em; text-align: center; padding: 7px 16px;
+    }
+    .estado b { color: var(--rosa); font-weight: 600; }
+
+    /* Cabecera */
+    header .ancho { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; gap: 16px; }
+    .marca { text-decoration: none; line-height: 1; }
+    .marca strong { font-family: var(--serif); font-weight: 400; font-size: 1.55rem; display: block; }
+    .marca small { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gris); }
+    header nav { display: flex; gap: 26px; font-size: .95rem; }
+    header nav a { text-decoration: none; border-bottom: 1px solid transparent; }
+    header nav a:hover { border-color: var(--tinta); }
+
+    .boton {
+      display: inline-block; text-decoration: none; font-weight: 600;
+      background: var(--verde); color: var(--papel);
+      padding: 14px 24px; border-radius: 4px;
+      box-shadow: 3px 3px 0 var(--rosa-fuerte);
+      transition: transform .12s, box-shadow .12s;
+    }
+    .boton:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--rosa-fuerte); }
+    .boton.peque { padding: 9px 16px; font-size: .9rem; }
+
+    /* Portada */
+    .portada { padding: 48px 0 96px; }
+    .portada .ancho { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: end; }
+    .portada h1 {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(2.5rem, 6.2vw, 5rem); line-height: 1.02; letter-spacing: -.01em;
+    }
+    .portada h1 span { color: var(--rosa-fuerte); }
+    .portada .entrada { max-width: 30em; margin: 26px 0 30px; color: var(--gris); font-size: 1.1rem; }
+    .portada .junto { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .portada .junto a.tel { font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--linea); }
+
+    /* Tarjeta de cita */
+    .tarjeta-zona { position: relative; padding: 20px 10px 0; }
+    .tarjeta {
+      background: var(--carton);
+      border: 1px solid var(--linea);
+      padding: 26px 28px 30px;
+      transform: rotate(-3deg);
+      box-shadow: 0 1px 0 #fff8 inset, 12px 16px 30px -18px rgba(29, 26, 22, .55);
+      position: relative;
+    }
+    .tarjeta .cab { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--verde); padding-bottom: 8px; margin-bottom: 14px; }
+    .tarjeta .cab b { font-family: var(--serif); font-weight: 400; font-size: 1.3rem; color: var(--verde); }
+    .tarjeta .cab span { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gris); }
+    .campo { display: flex; align-items: baseline; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--linea); }
+    .campo label { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); width: 62px; flex: none; }
+    .campo .mano { font-size: 1.75rem; }
+    .tarjeta .pie { margin-top: 14px; font-size: .78rem; color: var(--gris); }
+    .tarjeta .pie { padding-right: 84px; }
+    .sello { position: absolute; width: 112px; height: 112px; right: 6px; bottom: -50px; transform: rotate(14deg); opacity: .85; }
+    .nota-portada { margin: 56px 0 0 24px; max-width: 18em; transform: rotate(1.5deg); }
+
+    /* Rocío */
+    .rocio { padding: 40px 0 100px; }
+    .rocio .ancho { display: grid; grid-template-columns: 160px 1fr; gap: 40px; }
+    .rocio .lateral { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gris); border-top: 2px solid var(--tinta); padding-top: 10px; }
+    .rocio .texto { max-width: 40em; }
+    .rocio .texto p { font-family: var(--serif); font-size: clamp(1.25rem, 2.3vw, 1.6rem); line-height: 1.45; }
+    .rocio .texto p + p { margin-top: 1em; }
+    .rocio .firma { margin-top: 18px; font-size: 2.4rem; }
+
+    /* Precios */
+    .precios { background: var(--verde); color: var(--papel); padding: 90px 0; }
+    .precios .ancho { display: grid; grid-template-columns: 1fr 2fr; gap: 56px; }
+    .precios h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1; position: sticky; top: 24px; }
+    .precios h2 + p { margin-top: 18px; color: var(--rosa); max-width: 17em; }
+    .grupo + .grupo { margin-top: 40px; }
+    .grupo h3 { font-size: .75rem; letter-spacing: .24em; text-transform: uppercase; color: var(--rosa); margin-bottom: 8px; }
+    .linea-precio { display: grid; grid-template-columns: 1fr auto auto; gap: 18px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid #ffffff22; }
+    .linea-precio small { display: block; font-size: .85rem; color: #d9d2c4b3; }
+    .linea-precio .min { font-size: .85rem; color: #d9d2c4b3; white-space: nowrap; }
+    .linea-precio .eur { font-family: var(--serif); font-size: 1.2rem; white-space: nowrap; }
+    .asterisco { margin-top: 28px; font-size: .88rem; color: #d9d2c4cc; }
+
+    /* El secador */
+    .secador { padding: 100px 0 80px; }
+    .secador .ancho { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; }
+    .secador svg { width: 100%; max-width: 380px; display: block; margin-left: auto; }
+    .secador h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.1; margin-bottom: 18px; }
+    .secador p { color: var(--gris); max-width: 30em; }
+    .secador p + p { margin-top: 12px; }
+
+    /* Opiniones */
+    .opiniones { padding: 40px 0 100px; }
+    .opiniones .ancho { display: grid; grid-template-columns: 1.6fr 1fr; gap: 56px; border-top: 2px solid var(--tinta); padding-top: 40px; }
+    .cita-grande p { font-family: var(--serif); font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.25; }
+    .cita-grande footer, .cita-peque footer { margin-top: 14px; font-size: .9rem; color: var(--gris); }
+    .cita-peque { padding: 0 0 22px; }
+    .cita-peque + .cita-peque { border-top: 1px solid var(--linea); padding-top: 22px; }
+    .cita-peque p { font-size: 1.02rem; }
+    .fuente { margin-top: 26px; font-size: .82rem; color: var(--gris); }
+
+    /* Visita */
+    .visita { background: var(--rosa); padding: 90px 0; }
+    .visita .ancho { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; }
+    .visita h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; margin-bottom: 26px; }
+    .dias { list-style: none; border-top: 1px solid #1d1a1633; }
+    .dias li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 6px; border-bottom: 1px solid #1d1a1633; }
+    .dias li.hoy { background: var(--papel); font-weight: 600; }
+    .dias li.hoy span:first-child::after { content: " ← hoy"; font-family: var(--mano); font-size: 1.45rem; line-height: .8; color: var(--rosa-fuerte); font-weight: 400; }
+    .dias .no { color: #8a3b2a; }
+    .llegar { margin-top: 22px; font-size: .95rem; }
+    .mapa { min-height: 360px; border: 2px solid var(--tinta); background: var(--carton); }
+    .mapa iframe { width: 100%; height: 100%; min-height: 360px; border: 0; display: block; filter: sepia(.25) saturate(.85); }
+
+    footer.final { padding: 40px 0 90px; font-size: .88rem; color: var(--gris); }
+    footer.final .ancho { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    .wa {
+      position: fixed; right: 16px; bottom: 16px; z-index: 5;
+      display: flex; align-items: center; gap: 8px;
+      background: var(--verde); color: var(--papel); text-decoration: none;
+      padding: 12px 16px; border-radius: 999px; font-weight: 600; font-size: .92rem;
+      box-shadow: 0 8px 22px -8px rgba(0,0,0,.5);
+    }
+    .wa svg { width: 20px; height: 20px; }
+
+    @media (max-width: 860px) {
+      header nav { display: none; }
+      .portada { padding: 24px 0 70px; }
+      .portada .ancho, .secador .ancho, .opiniones .ancho, .visita .ancho, .precios .ancho { grid-template-columns: 1fr; gap: 40px; }
+      .tarjeta-zona { max-width: 380px; margin: 0 auto; width: 100%; }
+      .sello { width: 92px; height: 92px; right: 6px; bottom: -42px; }
+      .tarjeta .pie { padding-right: 70px; }
+      .nota-portada { margin-left: 8px; }
+      .rocio .ancho { grid-template-columns: 1fr; gap: 16px; }
+      .rocio .lateral { width: 140px; }
+      .precios h2 { position: static; }
+      .secador svg { margin: 0 auto; max-width: 260px; }
+      .linea-precio { grid-template-columns: 1fr auto; }
+      .linea-precio .min { grid-column: 1; grid-row: 2; }
+      .linea-precio .eur { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="estado" id="estado">Martes a sábado · Pide cita por WhatsApp</div>
+
+  <header>
+    <div class="ancho">
+      <a class="marca" href="#">
+        <strong>Rocío Salas</strong>
+        <small>Peluquería · C/ del Olmo, 12</small>
+      </a>
+      <nav aria-label="Secciones">
+        <a href="#precios">Precios</a>
+        <a href="#secador">El secador</a>
+        <a href="#visita">Horario</a>
+      </nav>
+      <a class="boton peque" href="https://wa.me/34600000000?text=Hola%20Roc%C3%ADo%2C%20%C2%BFtienes%20hueco%20esta%20semana%3F">Pedir cita</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="portada">
+      <div class="ancho">
+        <div>
+          <h1>Corte, color y un rato de charla en la calle del Olmo <span>desde 2011.</span></h1>
+          <p class="entrada">Soy Rocío. Te escucho antes de coger las tijeras, te digo la verdad si un tinte no te va a quedar bien y te apunto la próxima cita a mano, como hacía mi tía.</p>
+          <div class="junto">
+            <a class="boton" href="https://wa.me/34600000000?text=Hola%20Roc%C3%ADo%2C%20%C2%BFtienes%20hueco%20esta%20semana%3F">Escríbeme por WhatsApp</a>
+            <a class="tel" href="tel:+34600000000">o llama al 600&nbsp;000&nbsp;000</a>
+          </div>
+        </div>
+
+        <div class="tarjeta-zona">
+          <div class="tarjeta" aria-label="Tarjeta de cita">
+            <div class="cab"><b>Rocío Salas</b><span>Próxima cita</span></div>
+            <div class="campo"><label>Nombre</label><span class="mano">tú</span></div>
+            <div class="campo"><label>Día</label><span class="mano">el que mejor te venga</span></div>
+            <div class="campo"><label>Hora</label><span class="mano">dímelo por WhatsApp</span></div>
+            <div class="campo"><label>Servicio</label><span class="mano">lo hablamos</span></div>
+            <p class="pie">Si no puedes venir, avísame un día antes. ¡Gracias!</p>
+            <svg class="sello" viewBox="0 0 120 120" aria-hidden="true">
+              <defs><path id="circulo" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+              <circle cx="60" cy="60" r="56" fill="none" stroke="#c9806b" stroke-width="2.5"/>
+              <circle cx="60" cy="60" r="33" fill="none" stroke="#c9806b" stroke-width="1.2"/>
+              <text font-family="Work Sans, sans-serif" font-size="10.5" letter-spacing="2.6" fill="#c9806b" font-weight="600">
+                <textPath href="#circulo">PELUQUERÍA · CALLE DEL OLMO · 2011 ·</textPath>
+              </text>
+              <!-- tijeras -->
+              <g stroke="#c9806b" stroke-width="2" fill="none" stroke-linecap="round">
+                <circle cx="51" cy="70" r="6"/><circle cx="69" cy="70" r="6"/>
+                <path d="M55 65 L69 44 M65 65 L51 44"/>
+              </g>
+            </svg>
+          </div>
+          <p class="nota-portada mano">↑ así son las tarjetas de verdad, en cartoncito</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rocio" aria-labelledby="t-rocio">
+      <div class="ancho">
+        <div class="lateral" id="t-rocio">Quién te corta el pelo</div>
+        <div class="texto">
+          <p>Empecé con diecisiete años barriendo pelo en la peluquería de mi tía Pili. Tardó dos veranos en dejarme coger un secador y otros tres en dejarme hacer un corte entero.</p>
+          <p>Ahora el local es mío, pero sigo trabajando igual: sin prisas, una clienta detrás de otra y con café o poleo mientras esperas a que coja el color.</p>
+          <p class="firma mano">Rocío</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="precios" id="precios" aria-labelledby="t-precios">
+      <div class="ancho">
+        <div>
+          <h2 id="t-precios">Precios</h2>
+          <p>Sin sorpresas al pagar: si tu pelo necesita algo más, te lo digo antes de empezar.</p>
+        </div>
+        <div>
+          <div class="grupo">
+            <h3>Corte</h3>
+            <div class="linea-precio"><div>Corte mujer<small>con lavado y secado</small></div><span class="min">45 min</span><span class="eur">22&nbsp;€</span></div>
+            <div class="linea-precio"><div>Corte hombre</div><span class="min">25 min</span><span class="eur">13&nbsp;€</span></div>
+            <div class="linea-precio"><div>Corte infantil<small>hasta 10 años</small></div><span class="min">20 min</span><span class="eur">10&nbsp;€</span></div>
+            <div class="linea-precio"><div>Arreglo de flequillo<small>si ya eres clienta, gratis</small></div><span class="min">10 min</span><span class="eur">3&nbsp;€</span></div>
+          </div>
+          <div class="grupo">
+            <h3>Color</h3>
+            <div class="linea-precio"><div>Tinte raíz</div><span class="min">1 h 15 min</span><span class="eur">29&nbsp;€</span></div>
+            <div class="linea-precio"><div>Mechas<small>el precio depende del largo; te lo digo al verte</small></div><span class="min">2–3 h</span><span class="eur">55–80&nbsp;€</span></div>
+            <div class="linea-precio"><div>Baño de color</div><span class="min">50 min</span><span class="eur">24&nbsp;€</span></div>
+          </div>
+          <div class="grupo">
+            <h3>Peinados</h3>
+            <div class="linea-precio"><div>Marcado con secador de casco</div><span class="min">1 h</span><span class="eur">16&nbsp;€</span></div>
+            <div class="linea-precio"><div>Recogido para boda o evento<small>prueba previa incluida</small></div><span class="min">1 h 30 min</span><span class="eur">45&nbsp;€</span></div>
+          </div>
+          <p class="asterisco">Los lunes cerramos porque son mis días de formación: cada mes hago un curso nuevo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secador" id="secador" aria-labelledby="t-secador">
+      <div class="ancho">
+        <svg viewBox="0 0 300 360" role="img" aria-label="Dibujo del secador de casco de 1974">
+          <g fill="none" stroke="#1f3d2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <!-- casco -->
+            <path d="M58 150 C55 80 105 38 160 40 C220 43 252 92 247 152 C246 160 240 164 231 163 L72 163 C63 163 58 158 58 150 Z" fill="#e6c3b6"/>
+            <path d="M80 150 C80 100 115 66 158 65" stroke-width="2"/>
+            <path d="M70 163 C76 186 110 200 150 200 C192 200 226 186 232 163" />
+            <!-- rejilla -->
+            <path d="M104 172 L104 186 M126 176 L126 194 M150 177 L150 197 M174 176 L174 194 M196 172 L196 186" stroke-width="2"/>
+            <!-- brazo y pie -->
+            <path d="M158 200 L158 222 M151 222 L165 222 L163 300 L153 300 Z" fill="#f3ede2"/>
+            <path d="M156 300 C120 303 96 312 86 326 M160 300 C196 303 220 312 230 326 M158 302 L158 330" />
+            <circle cx="86" cy="330" r="6" fill="#1f3d2b"/><circle cx="230" cy="330" r="6" fill="#1f3d2b"/><circle cx="158" cy="334" r="6" fill="#1f3d2b"/>
+            <!-- mando -->
+            <path d="M232 96 L262 88 L268 110 L238 117" fill="#f3ede2"/>
+            <circle cx="253" cy="101" r="4" fill="#c9806b" stroke="none"/>
+          </g>
+          <text x="22" y="40" font-family="Nanum Pen Script, cursive" font-size="30" fill="#c9806b" transform="rotate(-8 22 40)">1974</text>
+        </svg>
+        <div>
+          <h2 id="t-secador">El secador de casco que heredé de mi tía</h2>
+          <p>Es de 1974, pesa una barbaridad y hace un ruido que ya forma parte del local. Lo arreglamos dos veces y sigue dejando los marcados mejor que cualquier secador de mano.</p>
+          <p>Si vienes a un marcado, te sientas debajo. Las clientas de siempre dicen que es el mejor rato de la semana: media hora sin que nadie te pida nada.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="opiniones" aria-label="Opiniones de clientas">
+      <div class="ancho">
+        <blockquote class="cita-grande">
+          <p>«Llevaba años saliendo de las peluquerías con un corte que no había pedido. Rocío fue la primera que me preguntó cómo me peino por las mañanas.»</p>
+          <footer>Marta, clienta desde 2015</footer>
+        </blockquote>
+        <div>
+          <blockquote class="cita-peque">
+            <p>«Me hizo el recogido de la boda de mi hija y aguantó hasta las cuatro de la mañana.»</p>
+            <footer>Carmen</footer>
+          </blockquote>
+          <blockquote class="cita-peque">
+            <p>«Voy por el corte y me quedo por el café. Y por Rocío, claro.»</p>
+            <footer>Luis, los sábados a primera hora</footer>
+          </blockquote>
+          <p class="fuente">Opiniones de la ficha de Google de la peluquería.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="visita" id="visita" aria-labelledby="t-visita">
+      <div class="ancho">
+        <div>
+          <h2 id="t-visita">Calle del Olmo, 12. Al lado de la ferretería.</h2>
+          <ul class="dias" id="dias">
+            <li data-dia="1"><span>Lunes</span><span class="no">Cerrado (formación)</span></li>
+            <li data-dia="2"><span>Martes</span><span>9:30–14:00 · 16:30–20:00</span></li>
+            <li data-dia="3"><span>Miércoles</span><span>9:30–14:00 · 16:30–20:00</span></li>
+            <li data-dia="4"><span>Jueves</span><span>9:30–14:00 · 16:30–20:00</span></li>
+            <li data-dia="5"><span>Viernes</span><span>9:30–14:00 · 16:30–20:00</span></li>
+            <li data-dia="6"><span>Sábado</span><span>9:00–14:00</span></li>
+            <li data-dia="0"><span>Domingo</span><span class="no">Cerrado</span></li>
+          </ul>
+          <p class="llegar">Metro a cinco minutos. Si vienes en coche, el parking de la plaza es el más fácil.</p>
+        </div>
+        <div class="mapa">
+          <iframe src="https://www.google.com/maps?q=Calle+del+Olmo+12+Madrid&output=embed" loading="lazy" title="Mapa: Calle del Olmo, 12"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="final">
+    <div class="ancho">
+      <span>Rocío Salas Peluquería · 600&nbsp;000&nbsp;000</span>
+      <span>Web de demostración (negocio ficticio)</span>
+    </div>
+  </footer>
+
+  <a class="wa" href="https://wa.me/34600000000?text=Hola%20Roc%C3%ADo%2C%20%C2%BFtienes%20hueco%20esta%20semana%3F" aria-label="Pedir cita por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+    Pedir cita
+  </a>
+
+  <script>
+    // Horario: [apertura, cierre] en minutos desde medianoche, por día (0 = domingo)
+    const HORARIO = {
+      0: [],
+      1: [],
+      2: [[570, 840], [990, 1200]],
+      3: [[570, 840], [990, 1200]],
+      4: [[570, 840], [990, 1200]],
+      5: [[570, 840], [990, 1200]],
+      6: [[540, 840]]
+    };
+    const NOMBRES = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+    const hora = m => Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0");
+
+    const ahora = new Date();
+    const dia = ahora.getDay();
+    const min = ahora.getHours() * 60 + ahora.getMinutes();
+
+    document.querySelector(`#dias li[data-dia="${dia}"]`)?.classList.add("hoy");
+
+    let texto;
+    const tramo = HORARIO[dia].find(([a, c]) => min >= a && min < c);
+    if (tramo) {
+      texto = `Ahora <b>abierto</b> hasta las ${hora(tramo[1])}`;
+    } else {
+      const luego = HORARIO[dia].find(([a]) => min < a);
+      if (luego) {
+        texto = `Ahora cerrado · hoy abrimos a las <b>${hora(luego[0])}</b>`;
+      } else {
+        for (let i = 1; i <= 7; i++) {
+          const d = (dia + i) % 7;
+          if (HORARIO[d].length) {
+            texto = `Ahora cerrado · abrimos ${i === 1 ? "mañana" : "el " + NOMBRES[d]} a las <b>${hora(HORARIO[d][0][0])}</b>`;
+            break;
+          }
+        }
+      }
+    }
+    document.getElementById("estado").innerHTML = texto;
+  </script>
+</body>
+</html>

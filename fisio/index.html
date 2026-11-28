@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nerea Gil · Fisioterapia en la avenida de los Almendros</title>
+  <meta name="description" content="Consulta de fisioterapia con cita previa. Primera sesión de 60 minutos con valoración. Lumbalgias, cervicales, rodilla, hombro y lesiones deportivas. También a domicilio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --papel: #f7f5f0;
+      --cuadro: #dde5ee;
+      --tinta: #1c2a3a;
+      --tinta-suave: #4f5d6c;
+      --boli: #2446a8;
+      --teja: #c4572e;
+      --teja-osc: #9e4221;
+      --fosforito: #f8e57a;
+      --linea: #cfd6de;
+      --serif: "Newsreader", Georgia, serif;
+      --mono: "IBM Plex Mono", Consolas, monospace;
+      --mano: "Reenie Beanie", "Segoe Print", cursive;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      color: var(--tinta); background: var(--papel);
+      line-height: 1.6; font-size: 17px;
+    }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    .ancho { width: min(1140px, 100% - 32px); margin-inline: auto; }
+    .ancho > * { min-width: 0; }
+    .cuadricula {
+      background-color: #fbfaf7;
+      background-image:
+        linear-gradient(var(--cuadro) 1px, transparent 1px),
+        linear-gradient(90deg, var(--cuadro) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .fosfo { background: linear-gradient(transparent 55%, var(--fosforito) 55%, var(--fosforito) 92%, transparent 92%); padding: 0 2px; }
+    .mano { font-family: var(--mano); color: var(--boli); font-size: 1.7em; line-height: 1; }
+    .etq { font-family: var(--mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); }
+
+    .boton {
+      display: inline-block; text-decoration: none; font-weight: 600;
+      background: var(--teja); color: #fff; padding: 14px 22px; border-radius: 6px;
+    }
+    .boton:hover { background: var(--teja-osc); }
+
+    /* Cabecera */
+    header.cab .ancho { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--linea); }
+    .marca { text-decoration: none; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .marca strong { font-family: var(--serif); font-weight: 600; font-size: 1.45rem; }
+    .marca span { font-family: var(--mono); font-size: .78rem; color: var(--tinta-suave); }
+    header.cab nav { display: flex; gap: 22px; font-size: .93rem; }
+    header.cab nav a { text-decoration: none; color: var(--tinta-suave); }
+    header.cab nav a:hover { color: var(--tinta); }
+    .boton.peque { padding: 9px 16px; font-size: .9rem; white-space: nowrap; }
+
+    /* Portada */
+    .portada { padding: 64px 0 40px; }
+    .portada .ancho { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: start; }
+    .portada h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 5vw, 3.7rem); line-height: 1.08; letter-spacing: -.01em; }
+    .portada .entrada { margin: 22px 0 28px; font-size: 1.1rem; color: var(--tinta-suave); max-width: 33em; }
+    .portada .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .portada .acciones a.tel { font-weight: 500; }
+    .nota-lateral {
+      padding: 24px 26px; border: 1px solid var(--linea); transform: rotate(1deg);
+      box-shadow: 0 14px 28px -22px #1c2a3a99; position: relative;
+    }
+    .nota-lateral .clip {
+      position: absolute; top: -14px; left: 28px; width: 18px; height: 46px;
+      border: 3px solid #9aa6b2; border-radius: 9px; border-bottom-color: transparent;
+    }
+    .nota-lateral p.mano { font-size: 2.1rem; }
+    .nota-lateral .quien { margin-top: 12px; font-size: .9rem; color: var(--tinta-suave); }
+
+    /* Mapa del dolor */
+    .dolor { padding: 56px 0 90px; }
+    .dolor-caja { border: 1px solid var(--linea); display: grid; grid-template-columns: 300px 1fr; }
+    .dolor-figura { padding: 30px 20px; border-right: 1px solid var(--linea); position: relative; }
+    .dolor-figura .etq { position: absolute; top: 14px; left: 18px; }
+    .dolor-figura svg { width: 100%; max-width: 230px; display: block; margin: 16px auto 0; }
+    .zona { cursor: pointer; }
+    .zona .anillo { fill: none; stroke: var(--teja); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .zona .punto { fill: var(--papel); stroke: var(--teja); stroke-width: 2.5; transition: fill .15s; }
+    .zona:hover .punto, .zona:focus .punto { fill: #f3c5b3; }
+    .zona.activa .punto { fill: var(--teja); }
+    .zona.activa .anillo { opacity: 1; animation: latido 1.6s ease-out infinite; }
+    .zona:focus { outline: none; }
+    .zona:focus-visible .punto { stroke-width: 4; }
+    @keyframes latido { from { transform: scale(1); opacity: .9; } to { transform: scale(2.2); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .zona.activa .anillo { animation: none; opacity: .6; } }
+
+    .dolor-texto { padding: 34px 38px; background: #fffdf9; }
+    .dolor-texto h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.1; }
+    .zonas-lista { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 26px; }
+    .zonas-lista button {
+      background: none; border: 1px solid var(--linea); border-radius: 999px; padding: 6px 14px; font-size: .9rem;
+    }
+    .zonas-lista button[aria-pressed="true"] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+    .respuesta { border-top: 1px dashed var(--linea); padding-top: 22px; }
+    .respuesta h3 { font-family: var(--serif); font-weight: 600; font-size: 1.45rem; margin-bottom: 14px; }
+    .respuesta dl { display: grid; grid-template-columns: 150px 1fr; gap: 10px 20px; }
+    .respuesta dt { font-family: var(--mono); font-size: .76rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-suave); padding-top: 3px; }
+    .respuesta dd { max-width: 34em; }
+    .respuesta .boton { margin-top: 24px; }
+    .respuesta .aviso { margin-top: 14px; font-size: .85rem; color: var(--tinta-suave); }
+
+    /* Primera sesión: 60 minutos */
+    .sesion { padding: 90px 0; background: var(--tinta); color: var(--papel); }
+    .sesion h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 3.8vw, 2.8rem); line-height: 1.1; max-width: 18em; }
+    .sesion .sub { color: #b8c3cf; margin-top: 12px; max-width: 36em; }
+    .reloj { margin-top: 46px; display: grid; grid-template-columns: 15fr 15fr 20fr 10fr; }
+    .tramo { border-left: 2px solid #ffffff55; padding: 0 18px 0 14px; }
+    .tramo:last-child { border-right: 2px solid #ffffff55; }
+    .tramo .barra { height: 10px; margin: 0 -18px 16px -14px; }
+    .tramo:nth-child(1) .barra { background: #8fb3d9; }
+    .tramo:nth-child(2) .barra { background: #c9d7a7; }
+    .tramo:nth-child(3) .barra { background: var(--teja); }
+    .tramo:nth-child(4) .barra { background: var(--fosforito); }
+    .tramo .min { font-family: var(--mono); font-size: .8rem; color: #b8c3cf; }
+    .tramo h3 { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; margin: 4px 0 6px; }
+    .tramo p { font-size: .93rem; color: #d7dee6; }
+
+    /* Precios: bono */
+    .precios { padding: 90px 0; }
+    .precios .ancho { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; }
+    .precios h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 3.8vw, 2.7rem); line-height: 1.1; margin-bottom: 22px; }
+    .tarifas { list-style: none; border-top: 1px solid var(--tinta); }
+    .tarifas li { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid var(--linea); }
+    .tarifas li b { font-weight: 600; }
+    .tarifas li small { grid-column: 1; color: var(--tinta-suave); font-size: .88rem; }
+    .tarifas li .eur { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; grid-row: 1 / span 2; grid-column: 2; align-self: center; white-space: nowrap; }
+    .bono {
+      background: #fffdf9; border: 1px solid var(--linea); border-left: 10px solid var(--teja);
+      padding: 26px 28px; transform: rotate(-2deg); box-shadow: 0 18px 32px -24px #1c2a3a;
+      max-width: 440px; width: 100%; margin-left: auto;
+    }
+    .bono .cab-bono { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .bono .cab-bono strong { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+    .bono .huecos { display: flex; gap: 14px; margin: 22px 0 16px; }
+    .bono .hueco { width: 42px; height: 42px; border-radius: 50%; border: 2px dashed #9aa6b2; display: grid; place-items: center; font-family: var(--mono); font-size: .8rem; color: #9aa6b2; }
+    .bono .hueco.usado { border: none; background: var(--papel); box-shadow: inset 0 2px 4px #1c2a3a55; color: transparent; }
+    .bono .nombre { border-top: 1px dashed var(--linea); padding-top: 10px; display: flex; gap: 10px; align-items: baseline; }
+
+    /* Sobre Nerea + opiniones */
+    .nerea { padding: 20px 0 90px; }
+    .nerea .ancho { display: grid; grid-template-columns: 200px 1fr 1fr; gap: 44px; border-top: 1px solid var(--tinta); padding-top: 36px; }
+    .nerea .texto p + p { margin-top: 12px; }
+    .nerea blockquote + blockquote { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--linea); }
+    .nerea blockquote p { font-family: var(--serif); font-size: 1.2rem; line-height: 1.4; }
+    .nerea blockquote footer { margin-top: 8px; font-size: .88rem; color: var(--tinta-suave); }
+
+    /* Dónde */
+    .donde { padding: 0 0 100px; }
+    .donde .ancho { display: grid; grid-template-columns: 1fr 1.3fr; border: 1px solid var(--linea); }
+    .donde .datos { padding: 34px; }
+    .donde h2 { font-family: var(--serif); font-weight: 500; font-size: 1.9rem; line-height: 1.15; margin-bottom: 20px; }
+    .donde table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    .donde td { padding: 8px 0; border-bottom: 1px solid var(--linea); }
+    .donde td:last-child { text-align: right; font-family: var(--mono); font-size: .88rem; }
+    .donde tr.hoy td { font-weight: 600; }
+    .donde tr.hoy td:first-child::after { content: " · hoy"; color: var(--teja); font-weight: 500; }
+    .donde .extra { margin-top: 18px; font-size: .95rem; color: var(--tinta-suave); }
+    .donde .mapa { min-height: 360px; background: var(--cuadro); border-left: 1px solid var(--linea); }
+    .donde .mapa iframe { width: 100%; height: 100%; min-height: 360px; border: 0; display: block; }
+
+    footer.pie { padding: 0 0 90px; font-size: .86rem; color: var(--tinta-suave); }
+    footer.pie .ancho { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    .wa {
+      position: fixed; right: 16px; bottom: 16px; z-index: 5;
+      display: flex; align-items: center; gap: 8px; text-decoration: none;
+      background: var(--tinta); color: var(--papel); padding: 12px 16px; border-radius: 999px;
+      font-weight: 600; font-size: .92rem; box-shadow: 0 8px 22px -8px #0009;
+    }
+    .wa svg { width: 20px; height: 20px; }
+
+    @media (max-width: 900px) {
+      header.cab nav { display: none; }
+      .portada { padding: 36px 0 24px; }
+      .portada .ancho, .precios .ancho, .donde .ancho { grid-template-columns: 1fr; gap: 36px; }
+      .dolor-caja { grid-template-columns: 1fr; }
+      .dolor-figura { border-right: none; border-bottom: 1px solid var(--linea); }
+      .dolor-figura svg { max-width: 180px; }
+      .dolor-texto { padding: 26px 20px; }
+      .respuesta dl { grid-template-columns: 1fr; gap: 2px; }
+      .respuesta dd { margin-bottom: 12px; }
+      .reloj { grid-template-columns: 1fr; gap: 0; }
+      .tramo { border-left: 4px solid; border-right: none !important; padding: 12px 0 18px 16px; }
+      .tramo .barra { display: none; }
+      .tramo:nth-child(1) { border-color: #8fb3d9; }
+      .tramo:nth-child(2) { border-color: #c9d7a7; }
+      .tramo:nth-child(3) { border-color: var(--teja); }
+      .tramo:nth-child(4) { border-color: var(--fosforito); }
+      .bono { margin: 0 auto; }
+      .bono .huecos { gap: 8px; }
+      .bono .hueco { width: 36px; height: 36px; }
+      .nerea .ancho { grid-template-columns: 1fr; gap: 24px; }
+      .donde .mapa { border-left: none; border-top: 1px solid var(--linea); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="cab">
+    <div class="ancho">
+      <a class="marca" href="#">
+        <strong>Nerea Gil</strong>
+        <span>fisioterapia · con cita previa</span>
+      </a>
+      <nav aria-label="Secciones">
+        <a href="#dolor">¿Dónde te duele?</a>
+        <a href="#sesion">Primera sesión</a>
+        <a href="#precios">Precios</a>
+        <a href="#donde">Horario</a>
+      </nav>
+      <a class="boton peque" href="https://wa.me/34600000000?text=Hola%20Nerea%2C%20quer%C3%ADa%20pedir%20cita">Pedir cita</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="portada">
+      <div class="ancho">
+        <div>
+          <h1>Antes de tocarte, te pregunto. Y antes de irte, <span class="fosfo">sabes qué te pasa</span>.</h1>
+          <p class="entrada">Soy Nerea, fisioterapeuta. Trabajo sola, con una persona cada vez y sesiones de verdad: nada de dejarte con un aparato y volver a los veinte minutos.</p>
+          <div class="acciones">
+            <a class="boton" href="https://wa.me/34600000000?text=Hola%20Nerea%2C%20quer%C3%ADa%20pedir%20cita">Pedir cita por WhatsApp</a>
+            <a class="tel" href="tel:+34600000000">600&nbsp;000&nbsp;000</a>
+          </div>
+        </div>
+        <aside class="nota-lateral cuadricula" aria-label="Nota de Nerea">
+          <span class="clip" aria-hidden="true"></span>
+          <p class="mano">No te voy a tener diez sesiones si con tres basta.</p>
+          <p class="quien">Nerea, en la primera visita de casi todo el mundo</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="dolor" id="dolor" aria-labelledby="t-dolor">
+      <div class="ancho">
+        <div class="dolor-caja">
+          <div class="dolor-figura cuadricula">
+            <span class="etq">Hoja de valoración</span>
+            <svg viewBox="0 0 200 410" role="group" aria-label="Silueta del cuerpo: toca la zona que te duele">
+              <!-- contorno de la silueta (trazo grueso de tinta + relleno de papel) -->
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <g stroke="#1c2a3a">
+                  <path d="M100 56 L100 86" stroke-width="20"/>
+                  <path d="M100 112 L100 180" stroke-width="70"/>
+                  <path d="M72 100 L55 152 L48 214" stroke-width="22"/>
+                  <path d="M128 100 L145 152 L152 214" stroke-width="22"/>
+                  <path d="M86 200 L84 300 L82 390" stroke-width="28"/>
+                  <path d="M114 200 L116 300 L118 390" stroke-width="28"/>
+                </g>
+                <g stroke="#fbfaf7">
+                  <path d="M100 56 L100 86" stroke-width="15"/>
+                  <path d="M100 112 L100 180" stroke-width="65"/>
+                  <path d="M72 100 L55 152 L48 214" stroke-width="17"/>
+                  <path d="M128 100 L145 152 L152 214" stroke-width="17"/>
+                  <path d="M86 200 L84 300 L82 390" stroke-width="23"/>
+                  <path d="M114 200 L116 300 L118 390" stroke-width="23"/>
+                </g>
+                <path d="M100 196 L100 214" stroke="#1c2a3a" stroke-width="2"/>
+              </g>
+              <circle cx="100" cy="34" r="22" fill="#fbfaf7" stroke="#1c2a3a" stroke-width="2.5"/>
+              <!-- marca a boli -->
+              <text x="150" y="60" font-family="Reenie Beanie, cursive" font-size="22" fill="#2446a8" transform="rotate(-10 150 60)">aquí?</text>
+
+              <g class="zona" data-zona="cuello" tabindex="0" role="button" aria-label="Cuello"><circle class="anillo" cx="100" cy="72" r="8"/><circle class="punto" cx="100" cy="72" r="8"/></g>
+              <g class="zona" data-zona="hombro" tabindex="0" role="button" aria-label="Hombro"><circle class="anillo" cx="128" cy="98" r="8"/><circle class="punto" cx="128" cy="98" r="8"/></g>
+              <g class="zona" data-zona="lumbar" tabindex="0" role="button" aria-label="Zona lumbar"><circle class="anillo" cx="100" cy="172" r="8"/><circle class="punto" cx="100" cy="172" r="8"/></g>
+              <g class="zona" data-zona="muneca" tabindex="0" role="button" aria-label="Codo y muñeca"><circle class="anillo" cx="55" cy="152" r="8"/><circle class="punto" cx="55" cy="152" r="8"/></g>
+              <g class="zona" data-zona="rodilla" tabindex="0" role="button" aria-label="Rodilla"><circle class="anillo" cx="116" cy="300" r="8"/><circle class="punto" cx="116" cy="300" r="8"/></g>
+              <g class="zona" data-zona="tobillo" tabindex="0" role="button" aria-label="Tobillo"><circle class="anillo" cx="82" cy="382" r="8"/><circle class="punto" cx="82" cy="382" r="8"/></g>
+            </svg>
+          </div>
+
+          <div class="dolor-texto">
+            <h2 id="t-dolor">¿Dónde te duele?</h2>
+            <div class="zonas-lista" role="group" aria-label="Elige una zona">
+              <button type="button" data-zona="cuello">Cuello</button>
+              <button type="button" data-zona="hombro">Hombro</button>
+              <button type="button" data-zona="lumbar">Lumbar</button>
+              <button type="button" data-zona="muneca">Codo y muñeca</button>
+              <button type="button" data-zona="rodilla">Rodilla</button>
+              <button type="button" data-zona="tobillo">Tobillo</button>
+            </div>
+            <div class="respuesta" id="respuesta" aria-live="polite">
+              <h3 id="r-titulo">Cuello</h3>
+              <dl>
+                <dt>Lo que más veo</dt><dd id="r-veo"></dd>
+                <dt>Cómo lo trabajo</dt><dd id="r-como"></dd>
+                <dt>Sesiones</dt><dd id="r-sesiones"></dd>
+              </dl>
+              <a class="boton" id="r-wa" href="https://wa.me/34600000000">Contarle a Nerea lo que me pasa</a>
+              <p class="aviso">Orientativo. Cada caso es distinto y lo vemos en la primera sesión.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sesion" id="sesion" aria-labelledby="t-sesion">
+      <div class="ancho">
+        <h2 id="t-sesion">La primera sesión dura una hora. Así se reparte.</h2>
+        <p class="sub">Si es tu primera vez en un fisio, esto es lo que te vas a encontrar. Ven con ropa cómoda y, si tienes informes o resonancias, tráelos.</p>
+        <div class="reloj">
+          <div class="tramo">
+            <div class="barra"></div>
+            <span class="min">0–15 min</span>
+            <h3>Hablamos</h3>
+            <p>Cuándo empezó, qué lo empeora, cómo duermes, a qué te dedicas.</p>
+          </div>
+          <div class="tramo">
+            <div class="barra"></div>
+            <span class="min">15–30 min</span>
+            <h3>Te exploro</h3>
+            <p>Movimiento, fuerza y pruebas para saber de dónde viene el dolor.</p>
+          </div>
+          <div class="tramo">
+            <div class="barra"></div>
+            <span class="min">30–50 min</span>
+            <h3>Tratamiento</h3>
+            <p>Terapia manual, punción seca si hace falta y ejercicio en camilla.</p>
+          </div>
+          <div class="tramo">
+            <div class="barra"></div>
+            <span class="min">50–60 min</span>
+            <h3>Para casa</h3>
+            <p>Te grabo los ejercicios y te los mando por WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="precios" id="precios" aria-labelledby="t-precios">
+      <div class="ancho">
+        <div>
+          <h2 id="t-precios">Precios</h2>
+          <ul class="tarifas">
+            <li><b>Primera sesión con valoración</b><span class="eur">45&nbsp;€</span><small>60 minutos</small></li>
+            <li><b>Sesión de seguimiento</b><span class="eur">38&nbsp;€</span><small>45 minutos</small></li>
+            <li><b>Bono de 5 sesiones</b><span class="eur">170&nbsp;€</span><small>sin caducidad; te ahorras 20&nbsp;€</small></li>
+            <li><b>A domicilio</b><span class="eur">+10&nbsp;€</span><small>en el barrio, pensado para gente mayor o con movilidad reducida</small></li>
+          </ul>
+        </div>
+        <div class="bono" aria-label="Tarjeta de bono de sesiones">
+          <div class="cab-bono"><strong>Bono · 5 sesiones</strong><span class="etq">Nerea Gil</span></div>
+          <div class="huecos" aria-hidden="true">
+            <span class="hueco usado">1</span><span class="hueco usado">2</span><span class="hueco">3</span><span class="hueco">4</span><span class="hueco">5</span>
+          </div>
+          <div class="nombre"><span class="etq">Paciente</span><span class="mano" style="font-size:1.8rem">Antonio R. · rodilla dcha.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="nerea" aria-labelledby="t-nerea">
+      <div class="ancho">
+        <div class="etq" id="t-nerea">Quién te va a tratar</div>
+        <div class="texto">
+          <p>Estudié Fisioterapia y pasé ocho años con el club de balonmano del barrio: esguinces, hombros, rodillas y muchos lunes con media plantilla en la camilla.</p>
+          <p>En 2017 abrí esta consulta para hacer lo mismo con todo el mundo, no solo con deportistas. Ahora trato a muchos vecinos con dolor de espalda de oficina y a gente mayor que quiere seguir subiendo las escaleras de casa.</p>
+          <p>Los domingos corro por la mañana, así que si me escribes ese día te contesto por la tarde.</p>
+        </div>
+        <div>
+          <blockquote>
+            <p>«Fui con una lumbalgia que arrastraba desde hacía meses. A la tercera sesión me dijo que ya no hacía falta volver, que siguiera con los ejercicios. Y tenía razón.»</p>
+            <footer>Pablo, en Google</footer>
+          </blockquote>
+          <blockquote>
+            <p>«Viene a casa a tratar a mi madre después de la operación de cadera. Paciencia infinita.»</p>
+            <footer>Isabel, en Google</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="donde" id="donde" aria-labelledby="t-donde">
+      <div class="ancho">
+        <div class="datos">
+          <h2 id="t-donde">Avenida de los Almendros, 31, bajo</h2>
+          <table>
+            <tr data-dia="1"><td>Lunes</td><td>8:00–14:00 · 16:00–21:00</td></tr>
+            <tr data-dia="2"><td>Martes</td><td>8:00–14:00 · 16:00–21:00</td></tr>
+            <tr data-dia="3"><td>Miércoles</td><td>8:00–14:00 · 16:00–21:00</td></tr>
+            <tr data-dia="4"><td>Jueves</td><td>8:00–14:00 · 16:00–21:00</td></tr>
+            <tr data-dia="5"><td>Viernes</td><td>8:00–14:00 · 16:00–21:00</td></tr>
+            <tr data-dia="6"><td>Sábado</td><td>9:00–13:00</td></tr>
+            <tr data-dia="0"><td>Domingo</td><td>cerrado</td></tr>
+          </table>
+          <p class="extra">Solo con cita previa. Entrada sin escalones, con rampa. Hay zona azul en la calle y aparcamiento libre detrás del mercado.</p>
+        </div>
+        <div class="mapa">
+          <iframe src="https://www.google.com/maps?q=Avenida+de+los+Almendros+31&output=embed" loading="lazy" title="Mapa: Avenida de los Almendros, 31"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="ancho">
+      <span>Nerea Gil · Fisioterapia · 600&nbsp;000&nbsp;000</span>
+      <span>Web de demostración (negocio ficticio)</span>
+    </div>
+  </footer>
+
+  <a class="wa" href="https://wa.me/34600000000?text=Hola%20Nerea%2C%20quer%C3%ADa%20pedir%20cita" aria-label="Pedir cita por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+    Pedir cita
+  </a>
+
+  <script>
+    const ZONAS = {
+      cuello: {
+        titulo: "Cuello", frase: "el cuello",
+        veo: "Cervicales cargadas por horas de ordenador o móvil, dolor de cabeza que sube desde la nuca y tortícolis de las que te despiertan así.",
+        como: "Terapia manual para soltar la zona, revisar cómo te sientas y tres o cuatro ejercicios cortos que puedas hacer en la oficina.",
+        sesiones: "Entre 2 y 4, según desde cuándo lo tengas."
+      },
+      hombro: {
+        titulo: "Hombro", frase: "el hombro",
+        veo: "Tendinopatías del manguito, el hombro que duele al ponerse el abrigo y lesiones de deportes de lanzamiento o de pádel.",
+        como: "Valoración de fuerza y movilidad, terapia manual y, sobre todo, ejercicio progresivo para que el tendón vuelva a aguantar carga.",
+        sesiones: "De 4 a 8. El hombro es lento, te lo digo desde el principio."
+      },
+      lumbar: {
+        titulo: "Zona lumbar", frase: "la zona lumbar",
+        veo: "La lumbalgia de siempre, el pinzamiento al agacharse y la espalda de quien pasa el día sentado o cargando peso.",
+        como: "Primero descartar que sea algo que necesite al médico. Después, alivio con terapia manual y un plan de ejercicio para que no vuelva.",
+        sesiones: "Normalmente 3. Si a la tercera no notas mejora clara, lo revisamos."
+      },
+      muneca: {
+        titulo: "Codo y muñeca", frase: "el codo o la muñeca",
+        veo: "Epicondilitis (el «codo de tenista», casi siempre sin tenis), túnel carpiano y muñecas cargadas por el ratón o por cocinar.",
+        como: "Terapia manual, ejercicios de carga progresiva y cambios pequeños en cómo usas la mano en tu trabajo.",
+        sesiones: "Entre 3 y 6."
+      },
+      rodilla: {
+        titulo: "Rodilla", frase: "la rodilla",
+        veo: "Dolor al bajar escaleras, rodilla de corredor, recuperación tras operación de menisco o ligamento y artrosis.",
+        como: "Fortalecer lo que sujeta la rodilla (cadera y muslo), trabajo de movilidad y vuelta gradual a lo que te gusta hacer.",
+        sesiones: "De 4 a 10. Tras una operación, lo que diga tu traumatólogo y un poco más."
+      },
+      tobillo: {
+        titulo: "Tobillo", frase: "el tobillo",
+        veo: "Esguinces (los nuevos y los que se repiten), fascitis plantar y tendón de Aquiles en corredores.",
+        como: "Recuperar movilidad pronto, ejercicios de equilibrio y fuerza para que el esguince no vuelva a la primera.",
+        sesiones: "Entre 2 y 5."
+      }
+    };
+
+    const botones = document.querySelectorAll(".zonas-lista button");
+    const puntos = document.querySelectorAll(".zona");
+
+    function elegir(clave) {
+      const z = ZONAS[clave];
+      document.getElementById("r-titulo").textContent = z.titulo;
+      document.getElementById("r-veo").textContent = z.veo;
+      document.getElementById("r-como").textContent = z.como;
+      document.getElementById("r-sesiones").textContent = z.sesiones;
+      const texto = `Hola Nerea, me duele ${z.frase} y quería pedir cita.`;
+      document.getElementById("r-wa").href = "https://wa.me/34600000000?text=" + encodeURIComponent(texto);
+      botones.forEach(b => b.setAttribute("aria-pressed", b.dataset.zona === clave));
+      puntos.forEach(p => p.classList.toggle("activa", p.dataset.zona === clave));
+    }
+
+    botones.forEach(b => b.addEventListener("click", () => elegir(b.dataset.zona)));
+    puntos.forEach(p => {
+      p.addEventListener("click", () => elegir(p.dataset.zona));
+      p.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elegir(p.dataset.zona); }
+      });
+    });
+    elegir("lumbar");
+
+    document.querySelector(`.donde tr[data-dia="${new Date().getDay()}"]`)?.classList.add("hoy");
+  </script>
+</body>
+</html>
